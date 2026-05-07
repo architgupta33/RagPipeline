@@ -1,0 +1,7 @@
+source_id: langchain
+git_repo_url: https://github.com/langchain-ai/langchain
+docs_path: docs
+file_globs:
+  - "**/*.md"
+  - "**/*.mdx"
+last_ingested_sha: null  # updated after each ingestion run
