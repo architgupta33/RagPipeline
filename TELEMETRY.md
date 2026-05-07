@@ -24,6 +24,12 @@ Persistent knowledge base across Claude Code sessions. Read this before every se
 
 [2026-05-06] Evaluation: set up a CI-gated evaluation pipeline using Ragas. Eval must run in CI and gate merges — not just a local notebook exercise.
 
+[2026-05-07] All shared utilities (logging, config loading, shared dataclasses) consolidated into a single `src/ragpipeline/utils/utils.py`. No separate utils modules — one file, imported everywhere. Keeps shared code discoverable and avoids import fragmentation.
+
+[2026-05-06] Chunking strategy: split markdown on ## / ### headers first (structure-aware), then split oversized sections by token count. max_tokens_per_chunk=512, chunk_overlap_tokens=50. Parameters stored in configs/pipeline.yaml and read at runtime — no code change needed to tune them.
+
+[2026-05-06] Pipeline parameters (chunk size, overlap, retrieval settings) are stored in configs/pipeline.yaml, not hardcoded. This file is the single source of truth for all tunable runtime parameters.
+
 ## Performance Observations
 
 <!-- Format: [YYYY-MM-DD] What was measured, config used, result, comparison baseline -->

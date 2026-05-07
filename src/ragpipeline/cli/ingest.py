@@ -1,10 +1,13 @@
 import argparse
 import logging
 
+from ragpipeline.utils.utils import configure_logging
+
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
+    configure_logging()
     parser = argparse.ArgumentParser(description="Ingest documentation into the RAG pipeline")
     parser.add_argument(
         "--mode",

@@ -31,6 +31,13 @@ Every non-trivial function must include structured logging:
 - Log all recoverable errors with context (WARNING/ERROR)
 - Logger names should follow the module path: `logging.getLogger(__name__)`
 
+### Shared Utilities
+All shared utilities (logging setup, config loading, shared dataclasses) live in `src/ragpipeline/utils/utils.py` — a single file, not separate modules. Import from there everywhere:
+```python
+from ragpipeline.utils.utils import configure_logging, load_pipeline_config, ChunkConfig
+```
+Do not create additional files under `utils/`. If a new shared utility is needed, add it to `utils.py`.
+
 ### Exception Handling
 Every non-trivial function must include explicit exception handling:
 - Catch specific exception types — never bare `except:`
