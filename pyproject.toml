@@ -5,8 +5,10 @@ description = "Production-grade RAG pipeline for technical documentation Q&A"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "chromadb>=0.5",
     "gitpython>=3.1",
     "pyyaml>=6.0",
+    "sentence-transformers>=2.7",
     "tiktoken>=0.7",
 ]
 
